@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="Checklist offline para kit de emergência. Salva localmente e funciona sem internet." />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/styles.css" />
+  <title>Emergency Checklist</title>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__row">
+      <div>
+        <h1>Emergency Checklist</h1>
+        <p class="muted">Um checklist simples para montar e manter seu kit de emergência 🧰</p>
+      </div>
+
+      <div class="header__actions" aria-label="Ações">
+        <button id="btn-reset" class="btn btn--ghost" type="button">Reset</button>
+        <button id="btn-export" class="btn btn--ghost" type="button">Export</button>
+        <label class="btn btn--ghost file">
+          Import
+          <input id="file-import" type="file" accept="application/json" />
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="card" aria-labelledby="controls-title">
+      <h2 id="controls-title">Controle</h2>
+
+      <div class="controls">
+        <label class="field">
+          <span class="field__label">Buscar</span>
+          <input id="search" class="input" type="search" placeholder="Ex: água, documento, remédio..." />
+        </label>
+
+        <label class="field">
+          <span class="field__label">Categoria</span>
+          <select id="category" class="select">
+            <option value="all">Todas</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field__label">Status</span>
+          <select id="status" class="select">
+            <option value="all">Todos</option>
+            <option value="done">Concluídos</option>
+            <option value="todo">Pendentes</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="progress" role="status" aria-live="polite">
+        <div class="progress__bar" id="progress-bar" aria-hidden="true"></div>
+        <p class="progress__text" id="progress-text">0% concluído</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="list-title">
+      <div class="list__header">
+        <h2 id="list-title">Itens</h2>
+        <button id="btn-add" class="btn" type="button">Adicionar item</button>
+      </div>
+
+      <ul id="list" class="list" aria-label="Lista de itens do kit"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="tips-title">
+      <h2 id="tips-title">Dicas rápidas</h2>
+      <ul class="tips">
+        <li>Revise seu kit a cada 3 meses (validade e quantidade).</li>
+        <li>Deixe uma cópia de documentos importantes (preferencialmente em envelope à prova d’água).</li>
+        <li>Se possível, mantenha uma lanterna e pilhas extras.</li>
+      </ul>
+    </section>
+  </main>
+
+  <dialog id="dialog" class="dialog">
+    <form method="dialog" class="dialog__content" id="dialog-form">
+      <h3>Novo item</h3>
+
+      <label class="field">
+        <span class="field__label">Nome do item</span>
+        <input id="new-title" class="input" required minlength="2" maxlength="80" />
+      </label>
+
+      <label class="field">
+        <span class="field__label">Categoria</span>
+        <input id="new-category" class="input" required minlength="2" maxlength="30" placeholder="Ex: Água, Documentos..." />
+      </label>
+
+      <label class="field">
+        <span class="field__label">Observação (opcional)</span>
+        <input id="new-note" class="input" maxlength="120" placeholder="Ex: 2L por pessoa/dia" />
+      </label>
+
+      <div class="dialog__actions">
+        <button class="btn btn--ghost" value="cancel">Cancelar</button>
+        <button class="btn" id="btn-save" value="ok">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="muted">Feito para ajudar pessoas a se prepararem melhor. Dados ficam só no seu dispositivo.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
